@@ -1,0 +1,30 @@
+[project]
+name = "song-rewrite"
+version = "0.1.0"
+description = "MCP server that rewrites public-domain song lyrics to the original meter and sings them."
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=1.9",
+  "music21>=9",
+  "pronouncing>=0.2",
+  "pretty_midi>=0.2",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "soundfile>=0.12",
+  "httpx>=0.27",
+  "gradio_client>=1.0",
+]
+
+[project.scripts]
+song-rewrite-mcp = "song_rewrite.server:main"
+song-rewrite = "song_rewrite.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+song_rewrite = ["py.typed"]
